@@ -1,0 +1,74 @@
+/* AI disclosure: drafted with Claude (AI) */
+/* TeX Gyre Heros: free Helvetica-based font (GUST Font License) */
+@font-face { font-family: "Heros"; src: url("fonts/texgyreheros-regular.otf") format("opentype"); font-weight: 400; }
+@font-face { font-family: "Heros"; src: url("fonts/texgyreheros-bold.otf") format("opentype"); font-weight: 700; }
+
+/* monochrome colors; .dark is the second version */
+:root { --bg: #fff; --ink: #000; --gray: #555; }
+body.dark { --bg: #000; --ink: #fff; --gray: #bbb; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 0 5vw; background: var(--bg); color: var(--ink); font-family: "Heros", Helvetica, Arial, sans-serif; transition: background-color .4s; }
+/* journal background shades, set by script.js */
+body[data-shade="2"] { --bg: #eee; }
+body[data-shade="3"] { --bg: #e2e2e2; }
+body[data-shade="4"] { --bg: #d6d6d6; }
+body.dark[data-shade="2"] { --bg: #111; }
+body.dark[data-shade="3"] { --bg: #1a1a1a; }
+body.dark[data-shade="4"] { --bg: #222; }
+
+h1, h2 { font-family: "Heros", Helvetica, Arial, sans-serif; line-height: 1; letter-spacing: -.03em; }
+h1 { font-size: clamp(3rem, 8vw, 7rem); margin: 0 0 1rem; }
+h2 { font-size: 2rem; margin-top: 3rem; }
+p { font-family: "Heros", Helvetica, Arial, sans-serif; font-size: 1.1rem; line-height: 1.5; max-width: 60ch; }
+
+a:link { color: var(--ink); }
+a:visited { color: var(--gray); }
+a:hover { background: var(--ink); color: var(--bg); }
+a:active { text-decoration-thickness: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header, nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+header { justify-content: space-between; padding: 1.5rem 0; }
+.logo { font-weight: 700; }
+[aria-current="page"], [aria-current="true"] { font-weight: 700; }
+footer { padding: 3rem 0 1rem; }
+
+/* mobile first: one column */
+main { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
+img { display: block; width: 100%; height: auto; }
+audio { width: 100%; }
+.links { list-style: none; padding: 0; }
+.links a { display: block; padding: 1rem .25rem; border-top: 1px solid; font-size: 1.5rem; text-decoration: none; }
+article, h2 { scroll-margin-top: 1rem; }
+button { font: inherit; padding: .75rem 1.25rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
+button:hover, button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* desktop: two columns */
+@media (min-width: 800px) {
+  main { grid-template-columns: 1fr 1fr; }
+  .side { position: sticky; top: 1rem; }
+}
+
+/* monthly playlists */
+.tracks { padding: 0; list-style: none; }
+.track { display: flex; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; border-width: 1px 0 0; }
+
+/* screen-reader-only text for favorites */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* menu on the right, small moon button */
+.logo { margin-right: auto; }
+header { align-items: center; }
+#theme { border: 0; padding: .25rem .5rem; font-size: 1.2rem; line-height: 1; }
+#theme[aria-pressed="true"] { background: transparent; color: var(--ink); }
+#theme:hover { background: var(--ink); color: var(--bg); }
+
+/* smaller favorite stars and key */
+.star { font-size: .65em; }
+.key { font-size: .8rem; margin-top: 1.5rem; }
+img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* music and liner notes pictures stay square */
+.square { aspect-ratio: 1 / 1; object-fit: contain; }
